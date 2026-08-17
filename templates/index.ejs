@@ -9,19 +9,23 @@
   <body>
     <div class="container">
       <main>
-        <h1>Presentations</h1>
+        <h1>Niall's Presentations</h1>
         <ul class="decks">
           <% for (const deck of decks) { %>
           <li class="deck-card">
-            <a class="deck" href="./<%= deck.name %>/"><%= deck.title %></a>
+            <div class="deck-header">
+              <a class="deck" href="./<%= deck.name %>/"><%= deck.title %></a>
+              <% if (deck.date != null) { %>
+              <span class="date">(<%= deck.date %>)</span>
+              <% } %>
+            </div>
             <% if (deck.links.length > 0) { %>
             <ul class="given">
               <% for (const link of deck.links) { %>
               <li>
-                <a href="<%= link.url %>" target="_blank" rel="noreferrer"><%=
-                  link.label %></a>
-                <% if (link.date) { %><span class="date">(<%= link.date %>)</span><%
-                } %>
+                <a href="<%= link.url %>" target="_blank" rel="noreferrer">
+                  <%= link.label %>
+                </a>
               </li>
               <% } %>
             </ul>

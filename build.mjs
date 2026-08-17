@@ -46,6 +46,7 @@ const readDeckMeta = async (deckName) => {
   return {
     name: deckName,
     title: frontmatter.title ?? deckName,
+    date: frontmatter.date ?? null,
     links: frontmatter.links ?? [],
   };
 };

@@ -21,8 +21,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg-primary-color: var(--color-700);
-    --card-color: var(--color-700);
-    --card-hover-color: var(--color-600);
+    --card-color: var(--color-600);
     --border-color: var(--color-500);
     --text-color: var(--color-50);
     --text-secondary-color: var(--color-300);
@@ -73,6 +72,12 @@ ul.decks {
   row-gap: 1rem;
 }
 
+.deck-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
 .deck-card {
   border-radius: 0.5rem;
   background-color: var(--card-color);
@@ -80,14 +85,11 @@ ul.decks {
   transition: background-color 0.15s ease;
 }
 
-.deck-card:hover {
-  background-color: var(--card-hover-color);
-}
-
 a.deck {
   font-size: 1.25rem;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.33rem;
   color: var(--text-color);
 }
 
@@ -124,8 +126,9 @@ footer {
 }
 
 footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.33rem;
   color: var(--text-secondary-color);
-  text-decoration: none;
 }
 
 footer a:hover {
