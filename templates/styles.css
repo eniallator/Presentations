@@ -1,0 +1,133 @@
+:root {
+  --color-50: oklch(0.985 0 0);
+  --color-100: oklch(0.97 0 0);
+  --color-200: oklch(0.922 0 0);
+  --color-300: oklch(0.87 0 0);
+  --color-400: oklch(0.708 0 0);
+  --color-500: oklch(0.556 0 0);
+  --color-600: oklch(0.439 0 0);
+  --color-700: oklch(0.371 0 0);
+  --color-800: oklch(0.269 0 0);
+
+  --bg-primary-color: white;
+  --card-color: var(--color-100);
+  --card-hover-color: var(--color-200);
+  --border-color: var(--color-400);
+  --text-color: var(--color-800);
+  --text-secondary-color: var(--color-600);
+  --link-color: #0353a4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary-color: var(--color-700);
+    --card-color: var(--color-700);
+    --card-hover-color: var(--color-600);
+    --border-color: var(--color-500);
+    --text-color: var(--color-50);
+    --text-secondary-color: var(--color-300);
+    --link-color: #5fafff;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  font-family: "Noto Sans", Arial, Inter, sans-serif;
+  line-height: 1.4;
+  text-wrap: pretty;
+  background-color: var(--bg-primary-color);
+  color: var(--text-color);
+}
+
+a {
+  color: var(--link-color);
+}
+
+.container {
+  box-sizing: border-box;
+  margin: auto;
+  width: clamp(20rem, 70vw, 40rem);
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 2.3em;
+  line-height: 1;
+  text-wrap: balance;
+  text-align: center;
+  padding: 3rem 0 1rem;
+  margin: 0;
+}
+
+main {
+  padding-bottom: 2rem;
+}
+
+ul.decks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.deck-card {
+  border-radius: 0.5rem;
+  background-color: var(--card-color);
+  padding: 1rem 1.25rem;
+  transition: background-color 0.15s ease;
+}
+
+.deck-card:hover {
+  background-color: var(--card-hover-color);
+}
+
+a.deck {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+a.deck:hover {
+  color: var(--link-color);
+}
+
+ul.given {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+ul.given a {
+  text-decoration: none;
+}
+
+ul.given a:hover {
+  text-decoration: underline;
+}
+
+.date {
+  color: var(--text-secondary-color);
+}
+
+footer {
+  margin-top: 2rem;
+  padding: 1rem 0 3rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary-color);
+}
+
+footer a {
+  color: var(--text-secondary-color);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--link-color);
+}

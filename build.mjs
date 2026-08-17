@@ -4,15 +4,15 @@ import { marpCli } from "@marp-team/marp-cli";
 import { parse as parseYaml } from "yaml";
 import ejs from "ejs";
 
+import { buildCss } from "./cssbuild.mjs";
+
 const decksDir = "decks";
 const outDir = "out";
 const indexTemplate = path.join(import.meta.dirname, "templates", "index.ejs");
 
 const convertDecks = async () => {
   const exitCode = await marpCli(["--html", "-I", decksDir, "-o", outDir]);
-  if (exitCode !== 0) {
-    throw new Error(`marp exited with code ${exitCode}`);
-  }
+  if (exitCode !== 0) throw new Error(`marp exited with code ${exitCode}`);
 };
 
 const listDeckNames = async () =>
@@ -57,6 +57,7 @@ const buildIndex = async (deckNames) => {
 };
 
 await convertDecks();
+await buildCss();
 
 const deckNames = await listDeckNames();
 await copyAssets(deckNames);
