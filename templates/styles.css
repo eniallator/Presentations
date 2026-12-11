@@ -1,4 +1,5 @@
 :root {
+  /* var-replace-start */
   --color-50: oklch(0.985 0 0);
   --color-100: oklch(0.97 0 0);
   --color-200: oklch(0.922 0 0);
@@ -8,6 +9,7 @@
   --color-600: oklch(0.439 0 0);
   --color-700: oklch(0.371 0 0);
   --color-800: oklch(0.269 0 0);
+  /* var-replace-end */
 
   --bg-primary-color: white;
   --card-color: var(--color-100);
