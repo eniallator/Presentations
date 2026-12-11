@@ -1,17 +1,17 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import browserslist from "browserslist";
 import { browserslistToTargets, transform } from "lightningcss";
 
-import rawTargets from "./targets.json" with { type: "json" };
+import packageJson from "../package.json" with { type: "json" };
 
-const targets = browserslistToTargets(
-  rawTargets.map(({ browser, version }) => `${browser} ${version}`),
-);
+const targets = browserslistToTargets(browserslist(packageJson.browserslist));
 
 const stylesFile = path.join(
   import.meta.dirname,
+  "..",
   "templates",
-  "styles.css",
+  "styles.css"
 );
 const outFile = path.join("out", "static", "css", "styles.min.css");
 

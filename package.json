@@ -1,16 +1,33 @@
 {
   "name": "presentations",
-  "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621",
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
+  "homepage": "https://eniallator.github.io/Presentations/",
   "engines": {
     "node": ">=24"
   },
+  "browserslist": [
+    "chrome >= 100"
+  ],
   "devDependencies": {
-    "@marp-team/marp-cli": "^4.5.0",
-    "ejs": "^6.0.1",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@marp-team/marp-cli": "^4.5.1",
+    "@types/ejs": "^3.1.5",
+    "@types/node": "^26.6.11",
+    "browserslist": "^4.29.6",
+    "ejs": "^7.0.2",
     "lightningcss": "^1.33.0",
-    "yaml": "^2.9.0"
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
   },
   "scripts": {
-    "build": "node ./build.mjs"
+    "build": "node ./scripts/build.mts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint ./scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "findissues": "pnpm run typecheck && pnpm run lint && pnpm run format:check"
   }
 }

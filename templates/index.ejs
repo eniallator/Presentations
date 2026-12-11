@@ -12,13 +12,13 @@
         <h1>Niall's Presentations</h1>
         <ul class="decks">
           <% for (const deck of decks) { %>
-          <li class="deck-card">
-            <div class="deck-header">
-              <a class="deck" href="./<%= deck.name %>/"><%= deck.title %></a>
+          <li>
+            <h2 class="deck">
+              <a href="./<%= deck.name %>/"><%= deck.title %></a>
               <% if (deck.date != null) { %>
               <span class="date">(<%= deck.date %>)</span>
               <% } %>
-            </div>
+            </h2>
             <% if (deck.links.length > 0) { %>
             <ul class="given">
               <% for (const link of deck.links) { %>
