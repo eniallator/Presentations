@@ -4,7 +4,6 @@ import { marpCli } from "@marp-team/marp-cli";
 import ejs from "ejs";
 import { parse as parseYaml } from "yaml";
 
-import packageJson from "../package.json" with { type: "json" };
 import { buildCss } from "./cssbuild.mts";
 
 const decksDir = "decks";
@@ -27,11 +26,14 @@ interface DeckMeta {
   description: string | null;
   date: string | null;
   url: string;
+  thumbnailUrl: string;
   links: DeckLink[];
   slides: number;
   sections: string[];
   tags: string[];
 }
+
+const thumbnailsDir = "thumbnails";
 
 const listDeckNames = async (): Promise<string[]> =>
   (await readdir(decksDir, { withFileTypes: true }))
@@ -90,7 +92,8 @@ const readDeckMeta = async (deckName: string): Promise<DeckMeta> => {
     title: title ?? deckName,
     description: description ?? null,
     date: date ?? null,
-    url: new URL(`${deckName}/`, packageJson.homepage).toString(),
+    url: `./${deckName}/`,
+    thumbnailUrl: `./${thumbnailsDir}/${deckName}.png`,
     links: links ?? [],
     slides: countSlides(body),
     sections: listSections(body),
@@ -113,9 +116,28 @@ const buildDirectoryJson = async (decks: DeckMeta[]) => {
 const exitCode = await marpCli(["--html", "-I", decksDir, "-o", outDir]);
 if (exitCode !== 0) throw new Error(`marp exited with code ${exitCode}`);
 
+// Render each deck's first slide as a listing thumbnail named after its deck.
+const deckNames = await listDeckNames();
+for (const deckName of deckNames) {
+  const thumbnailCode = await marpCli([
+    "--image",
+    "png",
+    "--image-scale",
+    "2",
+    "--allow-local-files",
+    path.join(decksDir, deckName, "index.md"),
+    "-o",
+    path.join(outDir, thumbnailsDir, `${deckName}.png`),
+  ]);
+  if (thumbnailCode !== 0) {
+    throw new Error(
+      `marp thumbnail for ${deckName} exited with code ${thumbnailCode}`
+    );
+  }
+}
+
 await buildCss();
 
-const deckNames = await listDeckNames();
 await copyAssets(deckNames);
 
 const decks = await Promise.all(deckNames.map(readDeckMeta));
