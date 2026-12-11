@@ -24,9 +24,13 @@ interface DeckLink {
 interface DeckMeta {
   name: string;
   title: string;
+  description: string | null;
   date: string | null;
   url: string;
   links: DeckLink[];
+  slides: number;
+  sections: string[];
+  tags: string[];
 }
 
 const listDeckNames = async (): Promise<string[]> =>
@@ -55,24 +59,42 @@ const copyAssets = async (deckNames: string[]) => {
 };
 
 const frontmatterPattern = /^---\n([\s\S]*?)\n---/;
+const slideSeparatorPattern = /^---$/gm;
+const sectionHeadingPattern = /^# (?!#)(.+)$/gm;
+const emojiPattern = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+/gu;
+
+const countSlides = (body: string): number =>
+  (body.match(slideSeparatorPattern) ?? []).length + 1;
+
+const listSections = (body: string): string[] =>
+  [...body.matchAll(sectionHeadingPattern)].map(match =>
+    (match[1] ?? "").replace(emojiPattern, "").trim()
+  );
 
 const readDeckMeta = async (deckName: string): Promise<DeckMeta> => {
   const raw = await readFile(path.join(decksDir, deckName, "index.md"), "utf8");
   const match = frontmatterPattern.exec(raw);
-  const { title, date, links } = (
+  const { title, description, date, tags, links } = (
     match ? parseYaml(match[1] ?? "") : {}
   ) as Partial<{
     title: string;
+    description: string;
     date: string;
+    tags: string[];
     links: DeckLink[];
   }>;
+  const body = raw.replace(frontmatterPattern, "");
 
   return {
     name: deckName,
     title: title ?? deckName,
+    description: description ?? null,
     date: date ?? null,
     url: new URL(`${deckName}/`, packageJson.homepage).toString(),
     links: links ?? [],
+    slides: countSlides(body),
+    sections: listSections(body),
+    tags: tags ?? [],
   };
 };
 

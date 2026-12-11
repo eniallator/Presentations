@@ -1,5 +1,12 @@
 ---
 title: Web Performance, End to End
+description: Most performance advice is a grab-bag of unrelated tips. This talk treats it as a system instead with three layers that compound - what the client has to render, how bytes travel between client and server, and how fast the server produces those bytes in the first place. Every little helps, even if you can do only some of these optimizations!
+tags:
+  - web performance
+  - rendering
+  - transport
+  - serving
+  - measurement
 theme: gaia
 _class: lead
 paginate: true
